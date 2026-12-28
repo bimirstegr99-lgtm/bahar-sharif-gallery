@@ -470,6 +470,50 @@
       line-height: 1.8;
     }
 
+    .members-wall {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .members-wall h3 {
+      font-size: 17px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .members-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .member-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .member-role {
+      font-size: 12px;
+      color: var(--rose);
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    .member-quote {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
     /* Room 2: Gallery */
     .filter-bar {
       display: flex;
@@ -766,6 +810,53 @@
       color: #f1ece2;
     }
 
+    /* Floating Music Dock */
+    .music-dock {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 60;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(16, 13, 25, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(229, 185, 112, 0.35);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .music-toggle {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f2ce8d, #d8a24e);
+      color: #17120a;
+    }
+
+    .music-select {
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      outline: none;
+    }
+
+    .music-vol {
+      width: 74px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
     /* Modal */
     .modal {
       position: fixed;
@@ -835,8 +926,8 @@
       <div class="splash-name">خانم بهار شریف</div>
       <div class="splash-divider"></div>
       <div class="splash-role">دبیر کانون هنرهای تجسمی دانشگاه شاهد</div>
-      <div class="splash-sign">تقدیم با احترام و امضای آقای رستگار</div>
-      <button class="splash-enter" id="enterAtelierBtn" type="button">ورود به آتلیه ✨</button>
+      <div class="splash-sign">تقدیم از طرف اعضای کانون هنرهای تجسمی دانشگاه شاهد</div>
+      <button class="splash-enter" id="enterAtelierBtn" type="button">ورود با موسیقی ✨</button>
     </div>
   </div>
 
@@ -846,7 +937,7 @@
         <div class="brand-mark">ش</div>
         <div>
           <div class="brand-title">آتلیه‌ی تولد خانم بهار شریف</div>
-          <div class="brand-sub">کانون هنرهای تجسمی دانشگاه شاهد • امضا: آقای رستگار</div>
+          <div class="brand-sub">اعضای کانون هنرهای تجسمی دانشگاه شاهد</div>
         </div>
       </div>
 
@@ -860,10 +951,10 @@
     </header>
 
     <section class="hero">
-      <div class="hero-badge">هدیه‌ی اختصاصی • پنج اتاق تعاملی</div>
+      <div class="hero-badge">هدیه‌ی جمعی اعضای کانون • پنج اتاق تعاملی + موسیقی</div>
       <h1>زادروزتان مبارک، خانم بهار شریف</h1>
       <p>
-        یک آتلیه‌ی کوچک و ماندگار برای تبریک تولد دبیر کانون هنرهای تجسمی دانشگاه شاهد.
+        این آتلیه از طرف اعضای کانون هنرهای تجسمی دانشگاه شاهد برای شما آماده شده است.
         بین اتاق‌ها قدم بزنید، در گالری بچرخید، ماندالای خودتان را بکشید، شمع را فوت کنید و یادداشتتان را ثبت کنید.
       </p>
       <div class="hero-actions">
@@ -877,22 +968,22 @@
     <section class="room active" id="room-letter">
       <div class="panel">
         <div class="panel-head">
-          <h2>اتاق ۰۱ — نامه‌ی تبریک</h2>
-          <span>دبیر کانون هنرهای تجسمی دانشگاه شاهد</span>
+          <h2>اتاق ۰۱ — نامه‌ی تبریک جمعی</h2>
+          <span>اعضای کانون هنرهای تجسمی دانشگاه شاهد</span>
         </div>
         <div class="letter-grid">
           <article class="letter-paper">
             <p>خانم بهار شریف گرامی،</p>
             <p>
-              زادروزتان را صمیمانه تبریک می‌گویم. از وقتی دبیری کانون هنرهای تجسمی دانشگاه شاهد را بر عهده داشتید،
-              حضورتان، سلیقه‌تان و نظمی که به کارها دادید باعث شد فضای کانون زنده‌تر و دلنشین‌تر شود.
+              ما، اعضای کانون هنرهای تجسمی دانشگاه شاهد، زادروزتان را صمیمانه تبریک می‌گوییم. از وقتی دبیری کانون را بر عهده داشتید،
+              حضورتان، سلیقه‌تان و نظمی که به کارگاه‌ها و نمایشگاه‌ها دادید باعث شد فضای کانون زنده‌تر و دلنشین‌تر شود.
             </p>
             <p>
-              امیدوارم این سال جدید برایتان پر از قاب‌های تازه، ایده‌های درخشان، آرامش و موفقیت در همه‌ی مسیرهای هنری و دانشگاهی باشد.
+              امیدواریم این سال جدید برایتان پر از قاب‌های تازه، ایده‌های درخشان، آرامش و موفقیت در همه‌ی مسیرهای هنری و دانشگاهی باشد.
             </p>
             <div class="signature">
               <span>با احترام و آرزوی بهترین‌ها</span>
-              <strong>آقای رستگار</strong>
+              <strong>اعضای کانون هنرهای تجسمی دانشگاه شاهد</strong>
             </div>
           </article>
 
@@ -906,10 +997,29 @@
               <p>از نوار بالای صفحه می‌توانید بین نامه، گالری آثار، بوم ماندالا، شمع تولد و دفتر یادگاری جابه‌جا شوید.</p>
             </div>
             <div class="mini-card">
-              <h3>امضای یادگاری</h3>
-              <p>این وب‌اپلیکیشن به سفارش و امضای آقای رستگار برای ثبت این مناسبت آماده شده است.</p>
+              <h3>یادگاری جمعی</h3>
+              <p>این وب‌اپلیکیشن از طرف اعضای کانون هنرهای تجسمی دانشگاه شاهد برای ثبت این مناسبت آماده شده است.</p>
             </div>
           </aside>
+        </div>
+
+        <div class="members-wall">
+          <h3>پیام کوتاه اعضای کانون</h3>
+          <p class="members-sub">چند جمله از طرف بخش‌های مختلف کانون برای همراهی با نامه‌ی اصلی</p>
+          <div class="members-grid">
+            <div class="member-card">
+              <div class="member-role">تیم اجرایی کارگاه‌ها</div>
+              <div class="member-quote">«ممنون از صبر و دقتی که در هر نشست و تمرین هنری کنار ما گذاشتید؛ تولدتان مبارک.»</div>
+            </div>
+            <div class="member-card">
+              <div class="member-role">بخش چیدمان و نمایشگاه</div>
+              <div class="member-quote">«هر قاب و دیوار نمایشگاه با نگاه شما جان می‌گرفت؛ سالی پر از اثرهای ماندگار برایتان آرزو داریم.»</div>
+            </div>
+            <div class="member-card">
+              <div class="member-role">اعضای دانشجویی کانون</div>
+              <div class="member-quote">«امیدواریم همیشه همان‌قدر پرانرژی، الهام‌بخش و در اوج بمانید.»</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1016,8 +1126,19 @@
     </section>
 
     <footer>
-      ساخته‌شده برای خانم بهار شریف — کانون هنرهای تجسمی دانشگاه شاهد • امضا: آقای رستگار
+      ساخته‌شده از طرف اعضای کانون هنرهای تجسمی دانشگاه شاهد برای خانم بهار شریف
     </footer>
+  </div>
+
+  <!-- Floating Music Dock -->
+  <div class="music-dock" aria-label="کنترل موسیقی پس‌زمینه">
+    <button class="music-toggle" id="musicToggleBtn" type="button">♪ پخش موسیقی</button>
+    <select class="music-select" id="musicTrackSelect" aria-label="انتخاب ملودی">
+      <option value="atelier">آتلیه‌ی آرام (پیانو)</option>
+      <option value="mandala">ماندالا و ستاره</option>
+      <option value="celebration">جشن تولد ملایم</option>
+    </select>
+    <input class="music-vol" id="musicVol" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="صدا" />
   </div>
 
   <!-- Art Modal -->
@@ -1033,10 +1154,105 @@
   </div>
 
   <script>
+    // Built-in WebAudio Ambient Music Engine (works offline on GitHub Pages)
+    const musicTracks = {
+      atelier: {
+        tempoMs: 560,
+        notes: [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63, 293.66, 349.23, 440.00, 523.25, 440.00, 349.23, 329.63, 293.66]
+      },
+      mandala: {
+        tempoMs: 480,
+        notes: [220.00, 277.18, 329.63, 440.00, 554.37, 440.00, 329.63, 277.18, 246.94, 329.63, 392.00, 493.88, 392.00, 329.63, 293.66, 246.94]
+      },
+      celebration: {
+        tempoMs: 420,
+        notes: [392.00, 392.00, 440.00, 392.00, 523.25, 493.88, 392.00, 392.00, 440.00, 392.00, 587.33, 523.25, 392.00, 392.00, 783.99, 659.25]
+      }
+    };
+
+    let audioCtx = null;
+    let masterGain = null;
+    let musicTimer = null;
+    let noteIdx = 0;
+    let isPlayingMusic = false;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = Number(document.getElementById("musicVol").value) * 0.22;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playSoftNote(freq, durSec = 0.9) {
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.45, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + durSec + 0.05);
+    }
+
+    function startMusic() {
+      ensureAudio();
+      stopMusic(false);
+      isPlayingMusic = true;
+      const trackKey = document.getElementById("musicTrackSelect").value;
+      const track = musicTracks[trackKey] || musicTracks.atelier;
+      const step = () => {
+        if (!isPlayingMusic) return;
+        playSoftNote(track.notes[noteIdx % track.notes.length], (track.tempoMs / 1000) * 1.6);
+        noteIdx++;
+      };
+      step();
+      musicTimer = setInterval(step, track.tempoMs);
+      document.getElementById("musicToggleBtn").textContent = "❚❚ توقف موسیقی";
+    }
+
+    function stopMusic(updateBtn = true) {
+      isPlayingMusic = false;
+      if (musicTimer) {
+        clearInterval(musicTimer);
+        musicTimer = null;
+      }
+      if (updateBtn) {
+        document.getElementById("musicToggleBtn").textContent = "♪ پخش موسیقی";
+      }
+    }
+
+    document.getElementById("musicToggleBtn").addEventListener("click", () => {
+      if (isPlayingMusic) stopMusic();
+      else startMusic();
+    });
+
+    document.getElementById("musicTrackSelect").addEventListener("change", () => {
+      noteIdx = 0;
+      if (isPlayingMusic) startMusic();
+    });
+
+    document.getElementById("musicVol").addEventListener("input", e => {
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(Number(e.target.value) * 0.22, audioCtx.currentTime, 0.05);
+      }
+    });
+
     // Splash Intro
     const splashEl = document.getElementById("splashScreen");
     function enterAtelier() {
       splashEl.classList.add("hide");
+      startMusic();
       celebrate();
     }
     function openSplash() {
@@ -1077,7 +1293,7 @@
         title: "نشان کانون",
         cat: "یادگاری کانون",
         bg: "linear-gradient(145deg, #102a2e 0%, #2c6d6b 50%, #e5b970 100%)",
-        desc: "ادای احترام به روزها و برنامه‌هایی که به همت دبیر کانون هنرهای تجسمی دانشگاه شاهد شکل گرفت."
+        desc: "ادای احترام اعضای کانون به روزها و برنامه‌هایی که به همت دبیر کانون هنرهای تجسمی دانشگاه شاهد شکل گرفت."
       },
       {
         title: "شبِ بوم و ستاره",
@@ -1095,7 +1311,7 @@
         title: "قابِ ماندگار",
         cat: "یادگاری کانون",
         bg: "linear-gradient(125deg, #3c2231 0%, #7d4a5e 50%, #e0b168 100%)",
-        desc: "یک یادگاری ساده به امضای آقای رستگار برای ثبت این زادروز و قدردانی از همراهی شما."
+        desc: "یک یادگاری جمعی از طرف اعضای کانون هنرهای تجسمی دانشگاه شاهد برای ثبت این زادروز."
       }
     ];
 
@@ -1269,7 +1485,7 @@
       flame.classList.add("out");
       celebrate();
       status.textContent = wish
-        ? `شمع خاموش شد ✨ آرزوی «${wish}» ثبت شد — ان‌شاءالله برآورده شود!`
+        ? `شمع خاموش شد ✨ آرزوی «${wish}» از طرف اعضای کانون ثبت شد — ان‌شاءالله برآورده شود!`
         : "شمع خاموش شد ✨ زادروزتان مبارک خانم بهار شریف!";
     }
 
@@ -1279,15 +1495,19 @@
     }
 
     // Guestbook
-    const STORAGE_KEY = "bahar_sharif_atelier_guestbook_v2";
+    const STORAGE_KEY = "bahar_sharif_atelier_guestbook_v7";
     const defaultNotes = [
       {
-        author: "آقای رستگار",
-        text: "خانم بهار شریف گرامی، زادروزتان مبارک؛ قدردان زحمات و سلیقه‌ی شما در دبیری کانون هنرهای تجسمی دانشگاه شاهد هستم."
+        author: "اعضای کانون هنرهای تجسمی دانشگاه شاهد",
+        text: "زادروزتان مبارک خانم بهار شریف؛ از طرف همه‌ی ما بابت همراهی، حوصله و برنامه‌های زیبای کانون سپاسگزاریم."
       },
       {
-        author: "کانون هنرهای تجسمی دانشگاه شاهد",
-        text: "با آرزوی سالی سرشار از الهام، رنگ‌های تازه و موفقیت‌های ماندگار در مسیر هنر."
+        author: "تیم اجرایی کارگاه‌ها",
+        text: "امیدواریم سال جدیدتان پر از ایده‌های تازه و روزهای روشن باشد."
+      },
+      {
+        author: "بخش چیدمان و نمایشگاه",
+        text: "ممنون از نگاه دقیق و سلیقه‌ی همیشگی‌تان در کنار ما."
       }
     ];
 
