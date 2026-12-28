@@ -3,166 +3,1301 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>خانم بهار شریف | کانون هنرهای تجسمی دانشگاه شاهد</title>
+  <title>آتلیه‌ی تولد خانم بهار شریف | کانون هنرهای تجسمی دانشگاه شاهد</title>
   <style>
     :root {
-      --bg: #111015;
-      --card: #1b1922;
-      --text: #f5f2eb;
-      --muted: #bfb8aa;
-      --accent: #e0b168;
-      --border: rgba(245, 242, 235, 0.14);
+      --bg: #0b0a10;
+      --bg-2: #14111d;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-strong: rgba(255, 255, 255, 0.08);
+      --border: rgba(245, 232, 200, 0.16);
+      --gold: #e5b970;
+      --gold-soft: rgba(229, 185, 112, 0.22);
+      --rose: #d98aa0;
+      --teal: #6cc4b8;
+      --text: #f7f3ea;
+      --muted: #b8b0a2;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      --radius: 22px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Tahoma, "Vazirmatn", sans-serif;
-      background: radial-gradient(circle at top, #241f2f, var(--bg) 65%);
+    html, body {
+      height: 100%;
+      background: var(--bg);
       color: var(--text);
+      font-family: Tahoma, "Vazirmatn", "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
       min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(229, 185, 112, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(217, 138, 160, 0.11), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(108, 196, 184, 0.08), transparent 45%),
+        linear-gradient(160deg, #09080d 0%, #120f1a 55%, #0c0a12 100%);
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+    }
+
+    /* Splash / Curtain Intro */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      line-height: 1.9;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(229, 185, 112, 0.18), transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(217, 138, 160, 0.12), transparent 45%),
+        linear-gradient(165deg, #08070c 0%, #140f1e 58%, #09080f 100%);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .sheet {
+
+    .splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .splash-inner {
+      position: relative;
+      max-width: 680px;
       width: 100%;
-      max-width: 720px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      padding: 46px 32px;
+      border-radius: 30px;
+      background: rgba(18, 14, 27, 0.72);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(229, 185, 112, 0.28);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.68), inset 0 0 60px rgba(229, 185, 112, 0.05);
     }
-    .badge {
-      display: inline-block;
-      font-size: 13px;
-      color: var(--accent);
-      border: 1px solid rgba(224, 177, 104, 0.4);
-      padding: 4px 14px;
+
+    .splash-halo {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      margin: 0 auto 22px;
+      display: grid;
+      place-items: center;
+    }
+
+    .splash-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px dashed rgba(229, 185, 112, 0.55);
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .splash-ring-2 {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(217, 138, 160, 0.35);
+      animation: spinSlow 16s linear infinite reverse;
+    }
+
+    .splash-monogram {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      font-weight: bold;
+      color: var(--gold);
+      background: linear-gradient(145deg, rgba(229, 185, 112, 0.22), rgba(217, 138, 160, 0.14));
+      border: 1px solid rgba(229, 185, 112, 0.5);
+      box-shadow: 0 0 36px rgba(229, 185, 112, 0.25);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .splash-kicker {
+      font-size: 12.5px;
+      letter-spacing: 0.4px;
+      color: var(--rose);
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: revealText 0.9s ease 0.15s forwards;
+    }
+
+    .splash-name {
+      font-size: clamp(32px, 6.2vw, 56px);
+      font-weight: bold;
+      line-height: 1.28;
+      margin-bottom: 10px;
+      background: linear-gradient(120deg, #fff5dc 0%, #e5b970 42%, #f3bfd0 75%, #fff5dc 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 26px rgba(229, 185, 112, 0.28));
+      opacity: 0;
+      animation: revealText 1.05s ease 0.3s forwards, shimmerGold 6s linear infinite;
+    }
+
+    @keyframes revealText {
+      from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    @keyframes shimmerGold {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .splash-divider {
+      width: 140px;
+      height: 1px;
+      margin: 14px auto 16px;
+      background: linear-gradient(90deg, transparent, rgba(229, 185, 112, 0.75), transparent);
+      opacity: 0;
+      animation: revealText 0.9s ease 0.5s forwards;
+    }
+
+    .splash-role {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 6px;
+      opacity: 0;
+      animation: revealText 0.9s ease 0.62s forwards;
+    }
+
+    .splash-sign {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: revealText 0.9s ease 0.78s forwards;
+    }
+
+    .splash-enter {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: bold;
+      color: #17120a;
+      background: linear-gradient(135deg, #f6d799, #d9a14b);
+      border: none;
       border-radius: 999px;
-      margin-bottom: 16px;
+      padding: 13px 34px;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(229, 185, 112, 0.34);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      opacity: 0;
+      animation: revealText 0.9s ease 0.92s forwards;
     }
-    h1 {
-      font-size: 28px;
-      margin-bottom: 8px;
+
+    .splash-enter:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 44px rgba(229, 185, 112, 0.48);
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 96px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: rgba(16, 14, 24, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(229,185,112,0.28), rgba(217,138,160,0.18));
+      border: 1px solid rgba(229,185,112,0.45);
+      color: var(--gold);
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: bold;
       color: #fff;
     }
-    .subtitle {
+
+    .brand-sub {
+      font-size: 12px;
       color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 28px;
     }
-    .letter {
-      background: rgba(255, 255, 255, 0.03);
-      border-right: 3px solid var(--accent);
-      padding: 20px 22px;
-      border-radius: 12px;
-      margin-bottom: 24px;
+
+    .room-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .letter p {
-      margin-bottom: 12px;
-      font-size: 16px;
-    }
-    .sign {
-      margin-top: 14px;
-      font-weight: bold;
-      color: var(--accent);
-    }
-    .notes {
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
-    }
-    .notes h2 {
-      font-size: 18px;
-      margin-bottom: 12px;
-      color: var(--accent);
-    }
-    .note-item {
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-    }
-    .note-author {
+
+    .nav-btn {
+      font-family: inherit;
       font-size: 13px;
-      color: var(--accent);
-      margin-bottom: 4px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.09);
+    }
+
+    .nav-btn.active {
+      color: #16120b;
+      background: linear-gradient(135deg, #f0cb88, #d8a350);
+      font-weight: bold;
+      box-shadow: 0 6px 20px rgba(229, 185, 112, 0.35);
+    }
+
+    /* Hero Banner */
+    .hero {
+      text-align: center;
+      padding: 36px 22px 28px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--gold);
+      border: 1px solid rgba(229, 185, 112, 0.42);
+      background: rgba(229, 185, 112, 0.08);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 4vw, 38px);
+      line-height: 1.4;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 18px;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary, .btn-secondary {
+      font-family: inherit;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, #f2ce8d, #d8a24e);
+      color: #17120a;
+      font-weight: bold;
+      box-shadow: 0 10px 26px rgba(229, 185, 112, 0.28);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+    /* Rooms */
+    .room {
+      display: none;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .room.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel {
+      background: rgba(18, 15, 27, 0.78);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .panel-head h2 {
+      font-size: 22px;
+      color: var(--gold);
+    }
+
+    .panel-head span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Room 1: Letter */
+    .letter-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 800px) {
+      .letter-grid { grid-template-columns: 1fr; }
+    }
+
+    .letter-paper {
+      background: linear-gradient(165deg, rgba(229,185,112,0.07), rgba(255,255,255,0.02));
+      border: 1px solid rgba(229,185,112,0.28);
+      border-right: 4px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px 22px;
+      line-height: 2.05;
+      font-size: 15.5px;
+    }
+
+    .letter-paper p { margin-bottom: 14px; }
+
+    .signature {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(229,185,112,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .signature strong { color: var(--gold); font-size: 17px; }
+
+    .meta-cards {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .mini-card h3 {
+      font-size: 14px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .mini-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* Room 2: Gallery */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
       font-weight: bold;
     }
-    form {
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .art-card {
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .art-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(229,185,112,0.55);
+    }
+
+    .art-canvas {
+      height: 150px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+    }
+
+    .art-tag {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.52);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .art-body {
+      padding: 14px;
+    }
+
+    .art-body h3 {
+      font-size: 15px;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .art-body p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* Room 3: Mandala */
+    .mandala-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .mandala-layout { grid-template-columns: 1fr; }
+    }
+
+    .canvas-wrap {
+      background: #09080f;
+      border: 1px solid rgba(229,185,112,0.35);
+      border-radius: 20px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #mandalaCanvas {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      cursor: crosshair;
+      touch-action: none;
+      display: block;
+      background: radial-gradient(circle at center, #171326 0%, #09080e 75%);
+    }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .control-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .swatch.active {
+      border-color: #fff;
+      transform: scale(1.14);
+    }
+
+    /* Room 4: Candle */
+    .candle-stage {
+      text-align: center;
+      padding: 28px 16px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 196, 98, 0.14), rgba(10, 8, 16, 0.4) 62%);
+      border: 1px solid var(--border);
+    }
+
+    .cake-wrap {
+      position: relative;
+      width: 180px;
+      height: 190px;
+      margin: 10px auto 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .flame {
+      width: 24px;
+      height: 40px;
+      background: radial-gradient(ellipse at 50% 70%, #fff7c2 0%, #ffbe3b 45%, #ff6a00 80%, transparent 100%);
+      border-radius: 50% 50% 45% 45%;
+      filter: drop-shadow(0 0 18px rgba(255, 190, 60, 0.95));
+      animation: flicker 1.1s infinite ease-in-out alternate;
+      margin-bottom: -2px;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: scale(0.2) translateY(10px);
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.08, 0.94) rotate(2deg); }
+    }
+
+    .candle-stick {
+      width: 18px;
+      height: 58px;
+      border-radius: 6px 6px 2px 2px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #f7efe0,
+        #f7efe0 6px,
+        #e5b970 6px,
+        #e5b970 12px
+      );
+      box-shadow: inset -3px 0 6px rgba(0,0,0,0.2);
+    }
+
+    .cake-top {
+      width: 146px;
+      height: 30px;
+      background: linear-gradient(180deg, #f2d7b6, #d4a678);
+      border-radius: 14px 14px 6px 6px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .cake-base {
+      width: 170px;
+      height: 48px;
+      background: linear-gradient(180deg, #4b2d3b, #2c1824);
+      border-radius: 8px 8px 16px 16px;
+      border: 1px solid rgba(229,185,112,0.35);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+    }
+
+    .wish-box {
+      max-width: 500px;
+      margin: 18px auto 0;
       display: grid;
       gap: 10px;
+    }
+
+    .wish-status {
       margin-top: 14px;
-    }
-    input, textarea, button {
-      font-family: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      padding: 11px 14px;
+      color: var(--gold);
       font-size: 14px;
+      min-height: 24px;
     }
-    input, textarea {
-      background: #121018;
-      color: var(--text);
+
+    /* Room 5: Guestbook */
+    .guest-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .guest-grid { grid-template-columns: 1fr; }
+    }
+
+    .input, textarea {
       width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: rgba(8, 7, 13, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      outline: none;
     }
-    button {
-      background: var(--accent);
-      color: #16131a;
+
+    .input:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .note-list {
+      display: grid;
+      gap: 12px;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-left: 4px;
+    }
+
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .note-card .author {
+      color: var(--gold);
+      font-size: 13px;
       font-weight: bold;
-      cursor: pointer;
-      border: none;
+      margin-bottom: 4px;
     }
+
+    .note-card .text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #f1ece2;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(5, 4, 9, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: #171422;
+      border: 1px solid rgba(229,185,112,0.45);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-art {
+      height: 190px;
+    }
+
+    .modal-content {
+      padding: 22px;
+    }
+
+    .modal-content h3 {
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .modal-content p {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
     footer {
-      margin-top: 24px;
       text-align: center;
+      margin-top: 28px;
       font-size: 13px;
       color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <main class="sheet">
-    <div class="badge">اتاق ۰۳ • کانون هنرهای تجسمی دانشگاه شاهد</div>
-    <h1>تولدتان مبارک، خانم بهار شریف</h1>
-    <p class="subtitle">صفحه یادگاری و تبریک به مناسبت زادروز دبیر کانون هنرهای تجسمی</p>
+  <canvas id="starfield"></canvas>
 
-    <section class="letter">
-      <p>خانم بهار شریف عزیز، زادروزتان را صمیمانه تبریک می‌گویم.</p>
+  <!-- Opening Name Splash Screen -->
+  <div class="splash" id="splashScreen" role="dialog" aria-modal="true" aria-label="خوش‌آمدگویی">
+    <div class="splash-inner">
+      <div class="splash-halo">
+        <div class="splash-ring"></div>
+        <div class="splash-ring-2"></div>
+        <div class="splash-monogram">ب‌ش</div>
+      </div>
+      <div class="splash-kicker">آتلیه‌ی اختصاصی زادروز • اتاق ۰۳</div>
+      <div class="splash-name">خانم بهار شریف</div>
+      <div class="splash-divider"></div>
+      <div class="splash-role">دبیر کانون هنرهای تجسمی دانشگاه شاهد</div>
+      <div class="splash-sign">تقدیم با احترام و امضای آقای رستگار</div>
+      <button class="splash-enter" id="enterAtelierBtn" type="button">ورود به آتلیه ✨</button>
+    </div>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">ش</div>
+        <div>
+          <div class="brand-title">آتلیه‌ی تولد خانم بهار شریف</div>
+          <div class="brand-sub">کانون هنرهای تجسمی دانشگاه شاهد • امضا: آقای رستگار</div>
+        </div>
+      </div>
+
+      <nav class="room-nav" id="roomNav">
+        <button class="nav-btn active" data-room="letter">۰۱ نامه</button>
+        <button class="nav-btn" data-room="gallery">۰۲ گالری</button>
+        <button class="nav-btn" data-room="mandala">۰۳ ماندالا</button>
+        <button class="nav-btn" data-room="candle">۰۴ شمع و آرزو</button>
+        <button class="nav-btn" data-room="guestbook">۰۵ دفتر یادگاری</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-badge">هدیه‌ی اختصاصی • پنج اتاق تعاملی</div>
+      <h1>زادروزتان مبارک، خانم بهار شریف</h1>
       <p>
-        سپاس بابت همراهی، نظم و انرژی خوبی که در جایگاه دبیر کانون هنرهای تجسمی به جمع ما داده‌اید.
-        امیدوارم سال پیشِ رو پر از تجربه‌های تازه، آثار ماندگار و روزهای آرام و روشن برایتان باشد.
+        یک آتلیه‌ی کوچک و ماندگار برای تبریک تولد دبیر کانون هنرهای تجسمی دانشگاه شاهد.
+        بین اتاق‌ها قدم بزنید، در گالری بچرخید، ماندالای خودتان را بکشید، شمع را فوت کنید و یادداشتتان را ثبت کنید.
       </p>
-      <div class="sign">آقای رستگار</div>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="goRoom('gallery')">ورود به گالری</button>
+        <button class="btn-secondary" onclick="goRoom('mandala')">کشیدن ماندالا</button>
+        <button class="btn-secondary" onclick="openSplash()">نمایش دوباره‌ی ورود ✨</button>
+      </div>
     </section>
 
-    <section class="notes">
-      <h2>دفتر یادگاری</h2>
-      <div id="notesList"></div>
-      <form id="noteForm">
-        <input type="text" id="authorInput" placeholder="نام شما" required />
-        <textarea id="textInput" rows="3" placeholder="یادداشت تبریک خود را بنویسید..." required></textarea>
-        <button type="submit">ثبت یادداشت</button>
-      </form>
+    <!-- ROOM 1: LETTER -->
+    <section class="room active" id="room-letter">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>اتاق ۰۱ — نامه‌ی تبریک</h2>
+          <span>دبیر کانون هنرهای تجسمی دانشگاه شاهد</span>
+        </div>
+        <div class="letter-grid">
+          <article class="letter-paper">
+            <p>خانم بهار شریف گرامی،</p>
+            <p>
+              زادروزتان را صمیمانه تبریک می‌گویم. از وقتی دبیری کانون هنرهای تجسمی دانشگاه شاهد را بر عهده داشتید،
+              حضورتان، سلیقه‌تان و نظمی که به کارها دادید باعث شد فضای کانون زنده‌تر و دلنشین‌تر شود.
+            </p>
+            <p>
+              امیدوارم این سال جدید برایتان پر از قاب‌های تازه، ایده‌های درخشان، آرامش و موفقیت در همه‌ی مسیرهای هنری و دانشگاهی باشد.
+            </p>
+            <div class="signature">
+              <span>با احترام و آرزوی بهترین‌ها</span>
+              <strong>آقای رستگار</strong>
+            </div>
+          </article>
+
+          <aside class="meta-cards">
+            <div class="mini-card">
+              <h3>نقش در کانون</h3>
+              <p>دبیر کانون هنرهای تجسمی دانشگاه شاهد و همراه همیشگی رویدادها و کارگاه‌ها.</p>
+            </div>
+            <div class="mini-card">
+              <h3>راهنمای اتاق‌ها</h3>
+              <p>از نوار بالای صفحه می‌توانید بین نامه، گالری آثار، بوم ماندالا، شمع تولد و دفتر یادگاری جابه‌جا شوید.</p>
+            </div>
+            <div class="mini-card">
+              <h3>امضای یادگاری</h3>
+              <p>این وب‌اپلیکیشن به سفارش و امضای آقای رستگار برای ثبت این مناسبت آماده شده است.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
     </section>
 
-    <footer>کانون هنرهای تجسمی دانشگاه شاهد — امضا: آقای رستگار</footer>
-  </main>
+    <!-- ROOM 2: GALLERY -->
+    <section class="room" id="room-gallery">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>اتاق ۰۲ — گالری الهام</h2>
+          <span>روی هر تابلو کلیک کنید تا توضیحاتش باز شود</span>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">همه</button>
+          <button class="filter-btn" data-filter="رنگ و نور">رنگ و نور</button>
+          <button class="filter-btn" data-filter="طراحی و فرم">طراحی و فرم</button>
+          <button class="filter-btn" data-filter="یادگاری کانون">یادگاری کانون</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ROOM 3: MANDALA -->
+    <section class="room" id="room-mandala">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>اتاق ۰۳ — آتلیه‌ی ماندالا</h2>
+          <span>با موس یا انگشت روی بوم بکشید</span>
+        </div>
+
+        <div class="mandala-layout">
+          <div class="canvas-wrap">
+            <canvas id="mandalaCanvas" width="520" height="520"></canvas>
+          </div>
+          <div class="controls">
+            <div class="control-group">
+              <label>تعداد تقارن <span id="symVal">12</span></label>
+              <input type="range" id="symRange" min="4" max="24" value="12" />
+            </div>
+            <div class="control-group">
+              <label>ضخامت قلم <span id="sizeVal">3</span></label>
+              <input type="range" id="sizeRange" min="1" max="12" value="3" />
+            </div>
+            <div class="control-group">
+              <label>رنگ قلم</label>
+              <div class="swatches" id="swatches"></div>
+            </div>
+            <button class="btn-primary" onclick="drawStarterMandala()">طرح پیش‌فرض کانون</button>
+            <button class="btn-secondary" onclick="clearMandala()">پاک کردن بوم</button>
+            <button class="btn-secondary" onclick="downloadMandala()">ذخیره‌ی تصویر</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM 4: CANDLE -->
+    <section class="room" id="room-candle">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>اتاق ۰۴ — شمع و آرزو</h2>
+          <span>یک آرزو بنویسید و شمع را فوت کنید</span>
+        </div>
+
+        <div class="candle-stage">
+          <div class="cake-wrap">
+            <div class="flame" id="flame"></div>
+            <div class="candle-stick"></div>
+            <div class="cake-top"></div>
+            <div class="cake-base"></div>
+          </div>
+
+          <div class="wish-box">
+            <input class="input" id="wishInput" type="text" placeholder="آرزوی امسال‌تان را این‌جا بنویسید..." />
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn-primary" onclick="blowCandle()">فوت کردن شمع 🎂</button>
+              <button class="btn-secondary" onclick="relightCandle()">روشن کردن دوباره</button>
+            </div>
+          </div>
+
+          <div class="wish-status" id="wishStatus">شمع روشن است؛ آرزو کنید ✨</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM 5: GUESTBOOK -->
+    <section class="room" id="room-guestbook">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>اتاق ۰۵ — دفتر یادگاری</h2>
+          <span>یادداشت‌ها روی همین مرورگر ذخیره می‌شوند</span>
+        </div>
+
+        <div class="guest-grid">
+          <form id="noteForm" style="display:grid; gap:12px; align-content:start;">
+            <input class="input" id="authorInput" type="text" placeholder="نام شما" required />
+            <textarea id="textInput" rows="4" placeholder="پیام تبریک خود را برای خانم بهار شریف بنویسید..." required></textarea>
+            <button class="btn-primary" type="submit">ثبت یادداشت در دفتر</button>
+          </form>
+
+          <div class="note-list" id="notesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      ساخته‌شده برای خانم بهار شریف — کانون هنرهای تجسمی دانشگاه شاهد • امضا: آقای رستگار
+    </footer>
+  </div>
+
+  <!-- Art Modal -->
+  <div class="modal" id="artModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-art" id="modalArt"></div>
+      <div class="modal-content">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <button class="btn-secondary" onclick="closeModal()">بستن</button>
+      </div>
+    </div>
+  </div>
 
   <script>
-    const STORAGE_KEY = "bahar_sharif_guestbook_v1";
-    const defaultNotes = [
+    // Splash Intro
+    const splashEl = document.getElementById("splashScreen");
+    function enterAtelier() {
+      splashEl.classList.add("hide");
+      celebrate();
+    }
+    function openSplash() {
+      splashEl.classList.remove("hide");
+    }
+    document.getElementById("enterAtelierBtn").addEventListener("click", enterAtelier);
+
+    // Navigation
+    function goRoom(name) {
+      document.querySelectorAll('.room').forEach(r => r.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById('room-' + name);
+      if (target) target.classList.add('active');
+      const btn = document.querySelector(`.nav-btn[data-room="${name}"]`);
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => goRoom(btn.dataset.room));
+    });
+
+    // Gallery Data
+    const artworks = [
       {
-        author: "کانون هنرهای تجسمی دانشگاه شاهد",
-        text: "زادروزتان مبارک؛ با آرزوی سالی سرشار از الهام و موفقیت در مسیر هنر."
+        title: "طلوع در آتلیه",
+        cat: "رنگ و نور",
+        bg: "linear-gradient(135deg, #2b1d36 0%, #c9815d 55%, #f2cb82 100%)",
+        desc: "الهام‌گرفته از نخستین نور صبح روی میزهای کارگاه هنر؛ نماد شروعی پر از انرژی برای سال جدید."
       },
       {
-        author: "آقای رستگار",
-        text: "خانم بهار شریف گرامی، تولدتان را تبریک می‌گویم؛ قدردان زحمات و همراهی شما در کانون هستم."
+        title: "تعادل فرم",
+        cat: "طراحی و فرم",
+        bg: "radial-gradient(circle at 30% 30%, #e5b970, #3f3154 55%, #12101a 100%)",
+        desc: "تلفیق هندسه‌ی آرام و خطوط نرم، یادآور نظم و سلیقه‌ای که در اداره‌ی کانون دیده می‌شود."
+      },
+      {
+        title: "نشان کانون",
+        cat: "یادگاری کانون",
+        bg: "linear-gradient(145deg, #102a2e 0%, #2c6d6b 50%, #e5b970 100%)",
+        desc: "ادای احترام به روزها و برنامه‌هایی که به همت دبیر کانون هنرهای تجسمی دانشگاه شاهد شکل گرفت."
+      },
+      {
+        title: "شبِ بوم و ستاره",
+        cat: "رنگ و نور",
+        bg: "radial-gradient(circle at 70% 25%, #d98aa0, #231833 50%, #0d0b14 100%)",
+        desc: "برای لحظه‌هایی که یک ایده در سکوت شب تبدیل به یک اثر ماندگار می‌شود."
+      },
+      {
+        title: "ریتم رنگ‌ها",
+        cat: "طراحی و فرم",
+        bg: "conic-gradient(from 120deg, #e5b970, #d98aa0, #6cc4b8, #28213a, #e5b970)",
+        desc: "پالتی از گرم و سرد در کنار هم؛ دقیقاً مثل تنوع نگاه‌های هنری در یک نمایشگاه."
+      },
+      {
+        title: "قابِ ماندگار",
+        cat: "یادگاری کانون",
+        bg: "linear-gradient(125deg, #3c2231 0%, #7d4a5e 50%, #e0b168 100%)",
+        desc: "یک یادگاری ساده به امضای آقای رستگار برای ثبت این زادروز و قدردانی از همراهی شما."
       }
     ];
+
+    function renderGallery(filter = "all") {
+      const grid = document.getElementById("galleryGrid");
+      const items = filter === "all" ? artworks : artworks.filter(a => a.cat === filter);
+      grid.innerHTML = items.map(a => `
+        <article class="art-card" onclick="openModal(${artworks.indexOf(a)})">
+          <div class="art-canvas" style="background:${a.bg}">
+            <span class="art-tag">${a.cat}</span>
+          </div>
+          <div class="art-body">
+            <h3>${a.title}</h3>
+            <p>${a.desc.slice(0, 68)}...</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGallery(btn.dataset.filter);
+      });
+    });
+
+    function openModal(i) {
+      const a = artworks[i];
+      document.getElementById("modalArt").style.background = a.bg;
+      document.getElementById("modalTitle").textContent = a.title;
+      document.getElementById("modalDesc").textContent = a.desc;
+      document.getElementById("artModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("artModal").classList.remove("open");
+    }
+
+    renderGallery();
+
+    // Mandala Canvas
+    const mCanvas = document.getElementById("mandalaCanvas");
+    const mCtx = mCanvas.getContext("2d");
+    const colors = ["#e5b970", "#d98aa0", "#6cc4b8", "#f7f3ea", "#9b87f5", "#f08c5b"];
+    let brushColor = colors[0];
+    let brushSize = 3;
+    let symmetry = 12;
+    let drawing = false;
+    let lastPos = null;
+
+    const swatchesEl = document.getElementById("swatches");
+    colors.forEach((c, i) => {
+      const el = document.createElement("button");
+      el.className = "swatch" + (i === 0 ? " active" : "");
+      el.style.background = c;
+      el.onclick = () => {
+        brushColor = c;
+        document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
+        el.classList.add("active");
+      };
+      swatchesEl.appendChild(el);
+    });
+
+    document.getElementById("symRange").addEventListener("input", e => {
+      symmetry = Number(e.target.value);
+      document.getElementById("symVal").textContent = symmetry;
+    });
+
+    document.getElementById("sizeRange").addEventListener("input", e => {
+      brushSize = Number(e.target.value);
+      document.getElementById("sizeVal").textContent = brushSize;
+    });
+
+    function getPos(e) {
+      const rect = mCanvas.getBoundingClientRect();
+      const scaleX = mCanvas.width / rect.width;
+      const scaleY = mCanvas.height / rect.height;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+    }
+
+    function drawSym(p1, p2) {
+      const cx = mCanvas.width / 2;
+      const cy = mCanvas.height / 2;
+      const step = (Math.PI * 2) / symmetry;
+      mCtx.strokeStyle = brushColor;
+      mCtx.lineWidth = brushSize;
+      mCtx.lineCap = "round";
+      for (let i = 0; i < symmetry; i++) {
+        mCtx.save();
+        mCtx.translate(cx, cy);
+        mCtx.rotate(i * step);
+        mCtx.beginPath();
+        mCtx.moveTo(p1.x - cx, p1.y - cy);
+        mCtx.lineTo(p2.x - cx, p2.y - cy);
+        mCtx.stroke();
+
+        mCtx.scale(1, -1);
+        mCtx.beginPath();
+        mCtx.moveTo(p1.x - cx, p1.y - cy);
+        mCtx.lineTo(p2.x - cx, p2.y - cy);
+        mCtx.stroke();
+        mCtx.restore();
+      }
+    }
+
+    function clearMandala() {
+      mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height);
+    }
+
+    function drawStarterMandala() {
+      clearMandala();
+      const cx = mCanvas.width / 2;
+      const cy = mCanvas.height / 2;
+      const rings = [
+        { r: 58, c: "#e5b970", count: 12 },
+        { r: 108, c: "#d98aa0", count: 12 },
+        { r: 162, c: "#6cc4b8", count: 18 }
+      ];
+      rings.forEach(ring => {
+        mCtx.strokeStyle = ring.c;
+        mCtx.lineWidth = 2;
+        for (let i = 0; i < ring.count; i++) {
+          const a = (i / ring.count) * Math.PI * 2;
+          mCtx.save();
+          mCtx.translate(cx, cy);
+          mCtx.rotate(a);
+          mCtx.beginPath();
+          mCtx.ellipse(ring.r, 0, 26, 11, 0, 0, Math.PI * 2);
+          mCtx.stroke();
+          mCtx.restore();
+        }
+      });
+    }
+
+    function downloadMandala() {
+      const link = document.createElement("a");
+      link.download = "bahar-sharif-mandala.png";
+      link.href = mCanvas.toDataURL("image/png");
+      link.click();
+    }
+
+    mCanvas.addEventListener("mousedown", e => { drawing = true; lastPos = getPos(e); });
+    mCanvas.addEventListener("mousemove", e => {
+      if (!drawing) return;
+      const pos = getPos(e);
+      drawSym(lastPos, pos);
+      lastPos = pos;
+    });
+    window.addEventListener("mouseup", () => drawing = false);
+
+    mCanvas.addEventListener("touchstart", e => { e.preventDefault(); drawing = true; lastPos = getPos(e); }, { passive: false });
+    mCanvas.addEventListener("touchmove", e => {
+      e.preventDefault();
+      if (!drawing) return;
+      const pos = getPos(e);
+      drawSym(lastPos, pos);
+      lastPos = pos;
+    }, { passive: false });
+    window.addEventListener("touchend", () => drawing = false);
+
+    drawStarterMandala();
+
+    // Candle
+    function blowCandle() {
+      const flame = document.getElementById("flame");
+      const wish = document.getElementById("wishInput").value.trim();
+      const status = document.getElementById("wishStatus");
+      flame.classList.add("out");
+      celebrate();
+      status.textContent = wish
+        ? `شمع خاموش شد ✨ آرزوی «${wish}» ثبت شد — ان‌شاءالله برآورده شود!`
+        : "شمع خاموش شد ✨ زادروزتان مبارک خانم بهار شریف!";
+    }
+
+    function relightCandle() {
+      document.getElementById("flame").classList.remove("out");
+      document.getElementById("wishStatus").textContent = "شمع دوباره روشن شد؛ آرزو کنید ✨";
+    }
+
+    // Guestbook
+    const STORAGE_KEY = "bahar_sharif_atelier_guestbook_v2";
+    const defaultNotes = [
+      {
+        author: "آقای رستگار",
+        text: "خانم بهار شریف گرامی، زادروزتان مبارک؛ قدردان زحمات و سلیقه‌ی شما در دبیری کانون هنرهای تجسمی دانشگاه شاهد هستم."
+      },
+      {
+        author: "کانون هنرهای تجسمی دانشگاه شاهد",
+        text: "با آرزوی سالی سرشار از الهام، رنگ‌های تازه و موفقیت‌های ماندگار در مسیر هنر."
+      }
+    ];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function loadNotes() {
       try {
@@ -173,37 +1308,97 @@
       }
     }
 
-    function renderNotes(notes) {
+    function renderNotes() {
       const list = document.getElementById("notesList");
       list.innerHTML = notes.map(n => `
-        <div class="note-item">
-          <div class="note-author">${escapeHtml(n.author)}</div>
-          <div>${escapeHtml(n.text)}</div>
+        <div class="note-card">
+          <div class="author">${escapeHtml(n.author)}</div>
+          <div class="text">${escapeHtml(n.text)}</div>
         </div>
       `).join("");
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     let notes = loadNotes();
-    renderNotes(notes);
+    renderNotes();
 
-    document.getElementById("noteForm").addEventListener("submit", (e) => {
+    document.getElementById("noteForm").addEventListener("submit", e => {
       e.preventDefault();
       const author = document.getElementById("authorInput").value.trim();
       const text = document.getElementById("textInput").value.trim();
       if (!author || !text) return;
-      notes.push({ author, text });
+      notes.unshift({ author, text });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
-      renderNotes(notes);
+      renderNotes();
       e.target.reset();
     });
+
+    // Starfield & Celebration Particles
+    const sCanvas = document.getElementById("starfield");
+    const sCtx = sCanvas.getContext("2d");
+    let stars = [];
+    let sparks = [];
+
+    function resizeStars() {
+      sCanvas.width = window.innerWidth;
+      sCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 95 }, () => ({
+        x: Math.random() * sCanvas.width,
+        y: Math.random() * sCanvas.height,
+        r: Math.random() * 1.6 + 0.3,
+        a: Math.random(),
+        d: (Math.random() - 0.5) * 0.015
+      }));
+    }
+
+    function celebrate() {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight * 0.38;
+      const palette = ["#e5b970", "#d98aa0", "#6cc4b8", "#ffffff"];
+      for (let i = 0; i < 48; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5.2 + 2;
+        sparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          life: 1,
+          color: palette[i % palette.length],
+          r: Math.random() * 3 + 2
+        });
+      }
+    }
+
+    function tick() {
+      sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
+      stars.forEach(s => {
+        s.a += s.d;
+        if (s.a < 0.1 || s.a > 1) s.d *= -1;
+        sCtx.fillStyle = `rgba(245, 232, 200, ${s.a * 0.68})`;
+        sCtx.beginPath();
+        sCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        sCtx.fill();
+      });
+
+      sparks = sparks.filter(p => p.life > 0);
+      sparks.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.09;
+        p.life -= 0.016;
+        sCtx.globalAlpha = Math.max(0, p.life);
+        sCtx.fillStyle = p.color;
+        sCtx.beginPath();
+        sCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        sCtx.fill();
+      });
+      sCtx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("resize", resizeStars);
+    resizeStars();
+    tick();
   </script>
 </body>
 </html>
