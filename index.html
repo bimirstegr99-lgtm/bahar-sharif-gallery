@@ -165,6 +165,25 @@
       100% { background-position: 200% center; }
     }
 
+    .splash-portrait {
+      display: block;
+      width: 142px;
+      height: 158px;
+      object-fit: cover;
+      object-position: center 38%;
+      margin: 18px auto 16px;
+      border-radius: 48% 48% 22px 22px;
+      border: 3px solid rgba(229, 185, 112, 0.9);
+      box-shadow: 0 0 0 6px rgba(229, 185, 112, 0.10), 0 14px 36px rgba(0, 0, 0, 0.48);
+      animation: revealText 1s ease 0.42s both;
+    }
+
+    @media (max-width: 480px) {
+      .splash-inner { padding: 28px 20px; }
+      .splash-portrait { width: 116px; height: 128px; margin: 12px auto; }
+      .splash-sign { margin-bottom: 20px; }
+    }
+
     .splash-divider {
       width: 140px;
       height: 1px;
@@ -924,6 +943,7 @@
       </div>
       <div class="splash-kicker">آتلیه‌ی اختصاصی زادروز • اتاق ۰۳</div>
       <div class="splash-name">خانم بهار شریف</div>
+      <img class="splash-portrait" src="./bahar-sharif.webp" alt="تصویر خانم بهار شریف" />
       <div class="splash-divider"></div>
       <div class="splash-role">دبیر کانون هنرهای تجسمی دانشگاه شاهد</div>
       <div class="splash-sign">تقدیم از طرف اعضای کانون هنرهای تجسمی دانشگاه شاهد</div>
